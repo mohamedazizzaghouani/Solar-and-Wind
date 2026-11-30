@@ -1,2 +1,7 @@
-# Solar-and-Wind
-Analyse exploratoire des prix de l'électricité solaire et éolienne en Pologne (2021–2026) avec R et ggplot2.
+# Solar & Wind — R 4.6.1 / CSV
+
+Ouvrir Solar-and-Wind.Rproj, puis source("install.R") et source("main.R"). Le premier lancement télécharge le classeur officiel TGE dans data/raw_data.xlsx. Si le téléchargement échoue, récupérer Monthly indices sur https://tge.pl/Statistic-data et enregistrer le classeur à cet emplacement. Ouvrir le classeur dans Excel, sélectionner la feuille contenant TGeBASEm, TGePVm et TGeONSHOREm, puis enregistrer cette feuille au format CSV UTF-8 sous data/raw_data.csv. Fermer Excel et relancer source("main.R"). Ne pas modifier les valeurs. Le script détecte les séparateurs virgule, point-virgule ou tabulation et les en-têtes. Vérifier les dates et les valeurs dans data/clean_data.csv et results/missing_months.csv.
+
+Les packages readxl et lubridate ne sont pas utilisés. Aucun changement de sécurité Windows. La période proposée est 2023–2025. Le classeur réel et R 4.6.1 n'ont pas été testés dans cet environnement. Une structure de dates différente peut nécessiter une adaptation. Les tests HAC sont exploratoires et supposent des observations régulièrement espacées ; si des mois manquent, interpréter avec prudence. Les prix négatifs sont conservés.
+
+Poster : compiler poster/poster.tex depuis le dossier poster après génération des figures et de results.tex. Compléter auteurs, lien GitHub/GitLab, pourcentage réel d'IA et interprétation des résultats. Aucun résultat fictif.
